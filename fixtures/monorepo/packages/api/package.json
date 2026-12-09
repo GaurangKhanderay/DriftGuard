@@ -1,0 +1,6 @@
+{
+  "name": "@mono/api",
+  "scripts": {
+    "start": "node index.js"
+  }
+}

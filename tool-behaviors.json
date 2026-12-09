@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "behaviors": [
+    {
+      "tool": "cursor",
+      "verifiedDate": "2026-01-01",
+      "sourceUrl": "https://docs.cursor.com/context/rules",
+      "verifiedBehavior": "Legacy .cursorrules at the repository root is deprecated in favor of .cursor/rules/*.mdc files with YAML frontmatter (description, globs, alwaysApply).",
+      "applicableRule": "DG006"
+    },
+    {
+      "tool": "claude",
+      "verifiedDate": "2026-01-01",
+      "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/memory",
+      "verifiedBehavior": "Claude Code loads CLAUDE.md, CLAUDE.local.md, and .claude/rules/*.md. CLAUDE.local.md is intended for local personal overrides.",
+      "applicableRule": "DG006"
+    }
+  ]
+}

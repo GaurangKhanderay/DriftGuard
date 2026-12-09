@@ -1,0 +1,7 @@
+{
+  "name": "conflict-fixture",
+  "scripts": {
+    "test": "vitest",
+    "test:unit": "jest"
+  }
+}

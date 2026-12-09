@@ -1,0 +1,7 @@
+---
+description: React rules
+globs: ["src/nonexistent/**/*.tsx"]
+alwaysApply: false
+---
+# React Rules
+Use functional components.

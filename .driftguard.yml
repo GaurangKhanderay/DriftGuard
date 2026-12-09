@@ -1,0 +1,5 @@
+files:
+  exclude:
+    - fixtures/**
+
+failOn: error

@@ -1,0 +1,38 @@
+name: 'Driftguard'
+description: 'Validate AI coding agent instruction files against your repository state'
+author: 'Driftguard'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  config:
+    description: 'Path to .driftguard.yml configuration file'
+    required: false
+    default: ''
+  fail-on:
+    description: 'Minimum severity to fail the action (error, warn, info, none)'
+    required: false
+    default: 'error'
+  working-directory:
+    description: 'Repository root directory to scan'
+    required: false
+    default: '.'
+  sarif-file:
+    description: 'Optional file path to write SARIF output'
+    required: false
+    default: ''
+
+outputs:
+  errors:
+    description: 'Number of error findings'
+  warnings:
+    description: 'Number of warning findings'
+  infos:
+    description: 'Number of info findings'
+  files-scanned:
+    description: 'Number of instruction files scanned'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

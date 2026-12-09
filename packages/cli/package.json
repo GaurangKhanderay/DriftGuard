@@ -1,0 +1,44 @@
+{
+  "name": "driftguard",
+  "version": "0.1.0",
+  "description": "Deterministic, offline-first CLI that validates AI coding agent instruction files against your repository",
+  "type": "module",
+  "bin": {
+    "driftguard": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GaurangKhanderay/DriftGuard.git"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@driftguard/core": "workspace:*"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "claude",
+    "cursor",
+    "copilot",
+    "linter",
+    "cli",
+    "driftguard"
+  ],
+  "license": "MIT"
+}
