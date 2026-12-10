@@ -1,5 +1,5 @@
 {
-  "name": "driftguard",
+  "name": "driftguard-instructions",
   "version": "0.1.0",
   "description": "Deterministic, offline-first CLI that validates AI coding agent instruction files against your repository",
   "type": "module",

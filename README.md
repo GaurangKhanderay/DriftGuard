@@ -11,7 +11,8 @@ AI coding agents rely on instruction files to understand how to build, test, lin
 Requires **Node.js >= 20.0.0**.
 
 ```bash
-npx driftguard check
+npm install -g driftguard-instructions
+driftguard check
 ```
 
 ## Features
