@@ -9,3 +9,5 @@ coverage/
 .env
 .env.*
 .driftguard-cache/
+packages/cli/README.md
+packages/cli/LICENSE

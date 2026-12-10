@@ -46735,10 +46735,24 @@ function isIllustrativeContext(context) {
   if (!context) return false;
   return ILLUSTRATIVE_CONTEXT_REGEX.test(context);
 }
+var NODE_BUILTIN_SUBPATHS = /* @__PURE__ */ new Set([
+  "fs/promises",
+  "path/posix",
+  "path/win32",
+  "stream/promises",
+  "stream/consumers",
+  "stream/web",
+  "timers/promises",
+  "dns/promises",
+  "readline/promises",
+  "util/types",
+  "assert/strict",
+  "inspector/promises"
+]);
 function looksLikeRepoPath(value, context) {
   const v = value.trim();
   if (!v || v.length > 180) return { isPath: false, confidence: "low" };
-  if (v.includes("://") || v.includes(" ") || v.startsWith("-") || v.startsWith("@") || v.includes("*") || v.includes("{") || v.includes("$") || v.includes("<") || v.includes(">")) {
+  if (v.includes("://") || v.includes(" ") || v.startsWith("-") || v.startsWith("@") || v.includes("*") || v.includes("{") || v.includes("$") || v.includes("<") || v.includes(">") || v.includes("(") || v.includes(")") || v.includes("'") || v.includes('"') || NODE_BUILTIN_SUBPATHS.has(v)) {
     return { isPath: false, confidence: "low" };
   }
   const hasSlash = v.includes("/");

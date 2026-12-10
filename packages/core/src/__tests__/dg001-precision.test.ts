@@ -93,4 +93,25 @@ describe('DG001 Precision & Classification', () => {
     expect(dg001.some((f) => f.message.includes('.changelog/'))).toBe(false);
     expect(dg001.some((f) => f.message.includes('close-socket.md'))).toBe(false);
   });
+
+  it('skips code expressions like import(...) and Node.js builtin subpaths like fs/promises', async () => {
+    const repo = await makeTempRepo({
+      'CLAUDE.md': [
+        'Use `import(\'./relative/path\')` for dynamic imports.',
+        'Import `fs/promises` instead of `fs`.',
+      ].join('\n'),
+    });
+    const res = await runScan(repo);
+    expect(res.findings.filter((f) => f.ruleId === 'DG001')).toHaveLength(0);
+  });
+
+  it('does not suppress ordinary repo paths with similar names to Node built-ins', async () => {
+    const repo = await makeTempRepo({
+      'AGENTS.md': 'Edit `src/fs/promises.ts` to update the wrapper.\n',
+    });
+    const res = await runScan(repo);
+    const dg001 = res.findings.filter((f) => f.ruleId === 'DG001');
+    expect(dg001).toHaveLength(1);
+    expect(dg001[0]?.message).toContain('src/fs/promises.ts');
+  });
 });

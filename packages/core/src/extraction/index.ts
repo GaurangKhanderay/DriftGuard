@@ -197,6 +197,21 @@ function isIllustrativeContext(context?: string): boolean {
   return ILLUSTRATIVE_CONTEXT_REGEX.test(context);
 }
 
+const NODE_BUILTIN_SUBPATHS = new Set([
+  'fs/promises',
+  'path/posix',
+  'path/win32',
+  'stream/promises',
+  'stream/consumers',
+  'stream/web',
+  'timers/promises',
+  'dns/promises',
+  'readline/promises',
+  'util/types',
+  'assert/strict',
+  'inspector/promises',
+]);
+
 /**
  * Heuristic to detect if an inline code span looks like a repository file/directory path.
  */
@@ -206,7 +221,7 @@ function looksLikeRepoPath(
 ): { isPath: boolean; confidence: ClaimConfidence } {
   const v = value.trim();
   if (!v || v.length > 180) return { isPath: false, confidence: 'low' };
-  // Exclude URLs, emails, flags, commands with spaces, globs, template vars
+  // Exclude URLs, emails, flags, commands with spaces, globs, template vars, and code expressions
   if (
     v.includes('://') ||
     v.includes(' ') ||
@@ -216,7 +231,12 @@ function looksLikeRepoPath(
     v.includes('{') ||
     v.includes('$') ||
     v.includes('<') ||
-    v.includes('>')
+    v.includes('>') ||
+    v.includes('(') ||
+    v.includes(')') ||
+    v.includes("'") ||
+    v.includes('"') ||
+    NODE_BUILTIN_SUBPATHS.has(v)
   ) {
     return { isPath: false, confidence: 'low' };
   }
